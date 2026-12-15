@@ -20,12 +20,23 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '$kr7)#3+%x0x*t!r+1fsx5n!wm+m7wo9he6n*+l8+j3ok8#62u'
+with open(os.environ.get("CINEINFO_SECRET_FILE", "/run/secrets/django_secret_key"),
+          encoding="utf-8") as secret_file:
+    SECRET_KEY = secret_file.read().rstrip("\r\n")
+if not SECRET_KEY:
+    raise ValueError("The Django secret key file is empty")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["cineinfo.datoslab.cl", "142.93.206.11"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS += [
+    host.strip() for host in os.environ.get("CINEINFO_ALLOWED_HOSTS", "").split(",")
+    if host.strip() and host.strip() not in ALLOWED_HOSTS
+]
+if os.environ.get("CINEINFO_BEHIND_HTTPS_PROXY") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 # Application definition
 
@@ -75,7 +86,7 @@ WSGI_APPLICATION = 'cineinfo.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        'NAME': '/srv/cineinfo/data/db.sqlite3',
     }
 }
 
@@ -118,3 +129,5 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
+MEDIA_ROOT = '/srv/cineinfo/media'
+MEDIA_URL = '/media/'

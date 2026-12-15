@@ -20,7 +20,11 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '3^np!2x^lpg-0@gbda$8j&%$kzphr(mpkg+fdugvg=1!9z6201'
+with open(os.environ.get("WEBPERSONAL_SECRET_FILE", "/run/secrets/django_secret_key"),
+          encoding="utf-8") as secret_file:
+    SECRET_KEY = secret_file.read().rstrip("\r\n")
+if not SECRET_KEY:
+    raise ValueError("The Django secret key file is empty")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

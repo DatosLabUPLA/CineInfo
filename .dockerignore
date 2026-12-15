@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!requirements-legacy.txt
+!manage.py
+!cineinfo/
+!cineinfo/*.py
+!static/
+!static/**
+!docker/
+!docker/*.conf
+!docker/*.sh
+!ops/
+!ops/db_state.py
