@@ -1,32 +1,17 @@
-from django.shortcuts import render,HttpResponse
+from django.shortcuts import render
 
 
-
-
-html_base= """
-<h1>  Mi web personal </h1> 
-<ul>
-    <li> <a href="/">Inicio </a> </li>
-    <li> <a href="/about-me">Acerca De </a></li>
-    <li> <a href="/portafolio">Catalogo </a> </li>
-    <li> <a href="/contact">Contacto </a> </li>
-    
-
-</ul>
-"""
-
-# Create your views here.
 def home(request):
-    return render(request ,"core/home.html" )
-   
+    return render(request, "index.html")
+
 
 def about(request):
-    return  render(request ,"core/about-me.html" )
+    return render(request, "about.html")
+
 
 def portafolio(request):
-    #projects= Project.objets.all()
-    #serializer = ProjectSerializer (projects , many=True)
-   return render(request ,"core/portafolio.html" )
+    return render(request, "portfolio.html")
+
 
 def contact(request):
-    return render(request ,"core/contact.html" )      
+    return render(request, "contact.html")

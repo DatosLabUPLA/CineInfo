@@ -20,7 +20,10 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '$kr7)#3+%x0x*t!r+1fsx5n!wm+m7wo9he6n*+l8+j3ok8#62u'
+with open(os.environ["CINEINFO_SECRET_FILE"], encoding="utf-8") as secret_file:
+    SECRET_KEY = secret_file.read().rstrip("\r\n")
+if not SECRET_KEY:
+    raise ValueError("The Django secret key file is empty")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -75,7 +78,7 @@ WSGI_APPLICATION = 'cineinfo.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        'NAME': os.environ.get('CINEINFO_DB_PATH', os.path.join(BASE_DIR, 'db.sqlite3')),
     }
 }
 

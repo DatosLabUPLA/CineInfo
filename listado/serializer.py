@@ -1,10 +1,9 @@
-from rest framework import serializer
+from rest_framework import serializers
+
 from .models import Project
 
-class ProjectSerializer(serializer.ModelSerializer):
 
+class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
-        fields =('title','horario','clasificacion')
-
-       
+        fields = ("title", "horario", "clasificacion")
